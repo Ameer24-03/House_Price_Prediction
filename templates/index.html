@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f8;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 30px 40px;
+            width: 400px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #555;
+        }
+        input[type=number] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e9f5ff;
+            border: 1px solid #b3d7ff;
+            border-radius: 4px;
+            text-align: center;
+            color: #007bff;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Predict House Price</h1>
+        <form method="POST">
+            <label>Area (sqft):</label>
+            <input type="number" name="area" min="0" step="any" required>
+
+            <label>Bedrooms:</label>
+            <input type="number" name="bedrooms" min="0" step="1" required>
+
+            <label>Bathrooms:</label>
+            <input type="number" name="bathrooms" min="0" step="1" required>
+
+            <label>Floors:</label>
+            <input type="number" name="floors" min="0" step="any" required>
+
+            <label>Garage (Yes = 1, No = 0):</label>
+            <input type="number" name="garage" min="0" max="1" step="1" required>
+
+            <button type="submit">Predict</button>
+        </form>
+        {% if predicted_price %}
+        <div class="result">
+            Predicted Price: {{ predicted_price | round(2) }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
